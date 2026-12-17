@@ -1,0 +1,25 @@
+schema: spec-driven
+
+context: |
+  Project: Pro-24 — a 24-voice hybrid polyphonic synthesizer plugin inspired by the DSI/Sequential Prophet 12 (OS 1.4.1).
+  Primary criteria: sound fidelity and real-time DSP performance.
+
+  Hard constraints:
+  - Zero license fees to publish (open-source or commercial): all dependencies must use permissive licenses (MIT, BSD, ISC, zlib, Apache-2.0, BSL-1.0). Never introduce JUCE, GPL/LGPL libraries, or paid SDKs.
+  - Plugin stack: C++20 + CMake + CLAP SDK + clap-wrapper targeting VST3 (MIT VST3 SDK 3.8+), CLAP, AUv2 (Apache-2.0 AudioUnitSDK), and Standalone on macOS (Apple Silicon + Intel) and Windows (x64).
+  - Polyphony: 24 voices default (12+12 in bi-timbral Split/Stack/Multi, 24 in Single), plus optional 12-voice Classic mode.
+  - Synthesis baseline: Prophet 12 OS 1.4.1 feature parity (4 oscs + sub, 12 complex waveforms with Wave Left/Center/Right Shape Mod, Sync/AM/Exp & Linear FM ring, 5-module Character DSP, nonlinear Curtis 2/4-pole LPF, 2-pole resonant HPF, VCA/Pan, per-voice Tuned Feedback, per-voice 4-tap stereo delay, per-layer stereo analog distortion, 4 loopable 5-stage envelopes, 4 syncable LFOs, 16-slot mod matrix incl. Audio Out, Arpeggiator, Unison intervals, alternate tunings).
+  - DSP engine (`libpro24_dsp`) must have zero UI or plugin-wrapper dependencies, zero audio-thread heap allocations or locks, 4-voice SIMD batching (NEON/AVX2), and selective oversampling (2x-4x on nonlinear analog/FM stages; nominal DSP clock on Hack/Decimate to preserve authentic aliasing).
+  - Hardware calibration: A real Prophet 12 is available in the studio; always route calibration patches to Layer B outputs to bypass Main Output static.
+  - Factory soundbanks: Support clean-room user-supplied `.syx` import (DSI 7-in-8 packing, Device ID 0x2A, Layer B +512 NRPN offset). Never commit or bundle copyrighted Sequential `.syx` banks or trademarks in the repository or release binaries.
+  - UI direction: Modern DAW-first layout exposing all oscillators, filters, 4 delay taps, and all 16 mod matrix slots simultaneously, plus persistent dual virtual Touch Sliders (Position + Pressure).
+
+rules:
+  proposal:
+    - Always verify zero-fee permissive licensing for any new dependency
+    - Explicitly state DSP real-time safety and 24-voice CPU budget impact
+  design:
+    - Keep libpro24_dsp decoupled from plugin wrapper and UI layers
+    - Specify oversampling rates and SIMD layout for any audio-rate DSP stage
+  tasks:
+    - Include unit tests or hardware A/B verification checks for DSP changes

@@ -1,0 +1,38 @@
+# Build outputs
+build/
+cmake-build-*/
+out/
+*.o
+*.obj
+*.a
+*.lib
+*.dylib
+*.so
+*.dll
+*.vst3
+*.clap
+*.component
+
+# IDE & OS
+.DS_Store
+.vscode/
+.idea/
+*.xcodeproj/
+*.xcworkspace/
+compile_commands.json
+
+# Python calibration tools
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Studio hardware captures & external copyrighted soundbanks (keep local only)
+captures/
+banks/
+*.wav
+*.flac
+*.aif
+*.aiff
+*.syx
+*.pdf
